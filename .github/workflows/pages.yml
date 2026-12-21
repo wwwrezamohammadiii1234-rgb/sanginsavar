@@ -20,12 +20,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Prepare static site
+      - name: Prepare complete PWA site
         run: |
+          set -eu
           mkdir -p _site
-          cp index.html _site/index.html
+          cp index.html manifest.webmanifest sw.js _site/
+          if [ -d icons ]; then cp -R icons _site/icons; fi
           if [ -d assets ]; then cp -R assets _site/assets; fi
           touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/manifest.webmanifest
+          test -s _site/sw.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
