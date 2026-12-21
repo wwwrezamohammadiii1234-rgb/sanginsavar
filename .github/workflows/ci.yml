@@ -1,0 +1,46 @@
+name: Lightweight site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate PWA files and lightweight budget
+        run: |
+          set -eu
+          test -s index.html
+          test -s manifest.webmanifest
+          test -s sw.js
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          if (manifest.display !== 'standalone') throw new Error('PWA display must be standalone');
+          if (!Array.isArray(manifest.icons) || manifest.icons.length < 1) throw new Error('PWA icons missing');
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+          for (const [i, code] of scripts.entries()) new vm.Script(code, { filename: 'inline-script-' + (i + 1) });
+          new vm.Script(sw, { filename: 'sw.js' });
+          const htmlBytes = Buffer.byteLength(html);
+          if (htmlBytes > 150 * 1024) throw new Error('HTML exceeds 150 KB budget: ' + htmlBytes);
+          console.log(JSON.stringify({htmlBytes,inlineScripts:scripts.length,uniqueIds:ids.length,manifestIcons:manifest.icons.length,serviceWorkerSyntax:'ok'}));
+          NODE
+      - name: Ensure offline cache excludes private/API content
+        run: |
+          ! grep -Eq 'caches\\.(open|put).*api|/api/.*cache' sw.js
