@@ -34,7 +34,7 @@ jobs:
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
-          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+          const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
           for (const [i, code] of scripts.entries()) new vm.Script(code, { filename: 'inline-script-' + (i + 1) });
           new vm.Script(sw, { filename: 'sw.js' });
           const htmlBytes = Buffer.byteLength(html);
@@ -43,4 +43,4 @@ jobs:
           NODE
       - name: Ensure offline cache excludes private/API content
         run: |
-          ! grep -Eq 'caches\\.(open|put).*api|/api/.*cache' sw.js
+          ! grep -Eq 'caches\.(open|put).*api|/api/.*cache' sw.js
