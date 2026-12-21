@@ -75,7 +75,13 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.8rem}.hidden
 <section class="card hidden" id="adminPanel"><h2>🛠️ پنل مدیریت (نسخه آزمایشی)</h2><div class="notice">این پنل فقط اطلاعات ذخیره‌شده در همین مرورگر را می‌خواند؛ ورود مدیر، سرور، و دسترسی بین کاربران هنوز فعال نیست. برای استفاده واقعی، پنل باید پشت ورود امن مدیر قرار بگیرد.</div>
 <div class="grid" id="adminStats"></div><h3>🚛 مدیریت بارها</h3><div class="formgrid"><div><label>فیلتر وضعیت بار</label><select id="adminLoadFilter" onchange="renderAdmin()"><option value="all">همه وضعیت‌ها</option><option value="open">بار آزاد</option><option value="agreed">توافق‌شده</option><option value="delivered">تحویل‌شده</option><option value="cancelled">لغوشده</option></select></div></div><div id="adminLoads"></div><h3>👨‍✈️ رانندگان ثبت‌شده (محلی)</h3><div id="adminDrivers"></div><h3>🚩 گزارش‌های تخلف (محلی)</h3><div id="adminReports"></div></section>
 <section class="card"><h2>🛡️ امنیت و شفافیت</h2><ul><li>از این نمونه هیچ رمز عبور درخواست نمی‌شود؛ ثبت اطلاعات نمونه فقط در همین مرورگر انجام می‌شود و احراز هویت واقعی فعال نیست.</li><li>ثبت نمونه، قالب موبایل و اطلاعات ضروری را کنترل می‌کند و تکراری بودن موبایل/پلاک را در همین مرورگر هشدار می‌دهد.</li><li>ورودی‌ها در نمایش به‌صورت متن درج می‌شوند و HTML کاربران اجرا نمی‌شود.</li><li>امنیت واقعی مانند HTTPS، ورود امن، محدودسازی درخواست‌ها، کنترل دسترسی و پشتیبان‌گیری فقط پس از راه‌اندازی سرور قابل پیاده‌سازی و آزمایش است.</li></ul><div class="notice">این نسخه نمایشی است؛ بارها واقعی یا تأییدشده نیستند و ذخیره آن‌ها فقط در مرورگر همین دستگاه انجام می‌شود.</div></section>
-<section class="notice" style="max-width:1050px;margin:0 auto 12px">این نسخه هنوز سامانه عملیاتی نیست: ورود امن، پیامک، پایگاه داده مرکزی، پرداخت، پنل مدیر محافظت‌شده و ردیابی واقعی باید جداگانه پیاده‌سازی و آزمون شوند. لطفاً اطلاعات حساس واقعی وارد نکنید.</section></main><footer>سنگین‌سواران ایران‌زمین · نسخه نمایشی PRO · اطلاعات این صفحه واقعی و سراسری نیست</footer>
+<section class="notice" style="max-width:1050px;margin:0 auto 12px">این نسخه هنوز سامانه عملیاتی نیست: ورود امن، پیامک، پایگاه داده مرکزی، پرداخت، پنل مدیر محافظت‌شده و ردیابی واقعی باید جداگانه پیاده‌سازی و آزمون شوند. لطفاً اطلاعات حساس واقعی وارد نکنید.</section><section class="card" id="storagePanel" aria-labelledby="storageTitle">
+<h2 id="storageTitle">📱 مدیریت فضای گوشی</h2>
+<p class="meta">نسخه سبک برنامه فقط فایل‌های ضروری را نگه می‌دارد. عکس‌ها و ویدئوها به‌صورت خودکار ذخیره نمی‌شوند.</p>
+<button class="secondary" id="clearAppCacheBtn" type="button">پاک‌کردن فایل‌های موقت برنامه</button>
+<p class="meta" id="storageStatus" aria-live="polite">پاک‌کردن فایل‌های موقت، بارهای ذخیره‌شده آزمایشی را حذف نمی‌کند.</p>
+</section>
+</main><footer>سنگین‌سواران ایران‌زمین · نسخه نمایشی PRO · اطلاعات این صفحه واقعی و سراسری نیست</footer>
 <script>
 const categories=[
 "خاور، نیسان، ایسوزو","تک و ده‌چرخ","لبه‌دار، نیم‌لبه و کفی","تریلی چادری داخلی","تریلی چادری ترانزیت","تریلی کمپرسی","خاور مسقف"
@@ -137,6 +143,24 @@ function renderAdmin(){
 function adminSetLoadStatus(id,status){updateLoad(id,x=>({...x,status}));renderAdmin();alert(status==="cancelled"?"بار در نمونه لغو شد.":"بار به فهرست بار آزاد برگشت.");}
 
 buildCats();$("dVehicle").innerHTML=["نیسان","خاور / ایسوزو","تک و ده‌چرخ","لبه‌دار، نیم‌لبه و کفی","تریلی چادری داخلی","تریلی چادری ترانزیت","تریلی کمپرسی","خاور مسقف"].map(v=>`<option>${safe(v)}</option>`).join("");updateSmartCardField();renderLoads();
+
+const clearAppCacheButton = document.getElementById("clearAppCacheBtn");
+if (clearAppCacheButton) clearAppCacheButton.addEventListener("click", async () => {
+  const status = document.getElementById("storageStatus");
+  clearAppCacheButton.disabled = true;
+  try {
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      const appKeys = keys.filter(key => key.startsWith("sanginsavaran-shell-"));
+      await Promise.all(appKeys.map(key => caches.delete(key)));
+    }
+    status.textContent = "فایل‌های موقت برنامه پاک شد. بارهای آزمایشی ذخیره‌شده دست‌نخورده باقی ماندند. برای دریافت دوباره فایل‌ها به اینترنت وصل شوید.";
+  } catch {
+    status.textContent = "پاک‌کردن خودکار ممکن نشد؛ می‌توانید کش سایت را از تنظیمات مرورگر پاک کنید.";
+  } finally {
+    clearAppCacheButton.disabled = false;
+  }
+});
 </script><script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
