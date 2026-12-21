@@ -4,6 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="سنگین‌سواران ایران‌زمین؛ سامانه آزمایشی ثبت و جستجوی بار">
 <meta name="theme-color" content="#12263a">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سنگین‌سواران">
+<link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
 <title>سنگین‌سواران ایران‌زمین</title>
 <style>
 :root{--navy:#12263a;--blue:#1d5f91;--gold:#f2b544;--bg:#f4f7fa;--card:#fff;--text:#172535;--muted:#617285;--border:#dce5ed}
@@ -25,9 +30,19 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.8rem}.hidden
 </head>
 <body>
 <header><div class="wrap"><div class="brand">🚛 سنگین‌سواران ایران‌زمین<small>نسخه نمایشی PRO · آماده‌سازی برای اتصال به سرور</small></div>
-<nav><button onclick="showPanel('loads')">جستجوی بار</button><button onclick="showPanel('register')">ثبت بار</button><button onclick="showPanel('weather')">هواشناسی</button><button onclick="showPanel('driver')">عضویت راننده</button><button onclick="showPanel('tracking')">ردیابی (نمونه)</button><button onclick="showPanel('report')">گزارش تخلف</button></nav></div></header>
+<nav><button onclick="showPanel('loads')">جستجوی بار</button><button onclick="showPanel('register')">ثبت بار</button><button onclick="showPanel('weather')">هواشناسی</button><button onclick="showPanel('driver')">عضویت راننده</button><button onclick="showPanel('tracking')">ردیابی (نمونه)</button><button onclick="showPanel('report')">گزارش تخلف</button><button onclick="document.getElementById('sponsorPanel').scrollIntoView({behavior:'smooth'})">تبلیغات و اسپانسر</button><button id="installAppBtn" class="secondary hidden" type="button">نصب اپلیکیشن</button></nav></div></header>
 <main>
 <section class="hero"><h1>بارت را ثبت کن؛ بار مناسب را پیدا کن</h1><p>نسخه نمایشی PRO؛ امکانات این صفحه برای ارزیابی تجربه کاربری است. اطلاعات بین کاربران و دستگاه‌ها همگام نمی‌شود و هیچ بار یا راننده‌ای تأییدشده نیست.</p><div class="grid"><button onclick="showPanel('register')">➕ ثبت اعلام بار</button><button class="secondary" onclick="showPanel('loads')">🔎 جستجوی بارهای ثبت‌شده</button></div></section>
+<section class="card" id="sponsorPanel" aria-labelledby="sponsorTitle">
+<h2 id="sponsorTitle">📣 فرصت تبلیغات و اسپانسری</h2>
+<p class="meta">بستری برای معرفی کسب‌وکارهای مرتبط با حمل‌ونقل و ناوگان سنگین.</p>
+<div class="grid">
+<div class="load"><b>⭐ اسپانسر اصلی</b><p class="meta">جایگاه ویژه برند حامی در صفحه نخست و بخش معرفی سامانه.</p><span class="status">جایگاه پیشنهادی</span></div>
+<div class="load"><b>🚛 خدمات خودروهای سنگین</b><p class="meta">معرفی لاستیک، قطعات، تعمیرگاه، روغن و خدمات جاده‌ای.</p><span class="status">جایگاه پیشنهادی</span></div>
+<div class="load"><b>📦 باربری و صاحبان بار</b><p class="meta">معرفی شرکت‌های حمل‌ونقل، باربری‌ها و خدمات مرتبط.</p><span class="status">جایگاه پیشنهادی</span></div>
+</div>
+<div class="notice">این جایگاه‌ها فعلاً نمونه طراحی هستند؛ دریافت وجه و نمایش تبلیغ پولی تا زمان راه‌اندازی پنل تبلیغات فعال نیست.</div>
+</section>
 <section class="card" id="categories"><h2>دسته‌های اعلام بار</h2><div class="grid" id="catGrid"></div></section>
 <section class="card" id="loadsPanel"><h2>🔎 جستجوی بار</h2><div class="formgrid"><div><label>نوع خدمات</label><select id="searchMode" onchange="renderLoads()"><option value="all">شهری و بین‌شهری</option><option value="city">شهری</option><option value="road">بین‌شهری</option></select></div><div><label>مبدأ</label><input id="searchFrom" placeholder="مثلاً تهران"></div><div><label>مقصد</label><input id="searchTo" placeholder="مثلاً بندرعباس"></div></div><button class="dark" onclick="renderLoads()">جستجو</button><button class="secondary" onclick="clearSearch()">پاک کردن فیلتر</button>
 <div class="formgrid" style="margin-top:10px"><div><label>ترتیب نمایش بارها</label><select id="loadSort" onchange="renderLoads()"><option value="closest">نزدیک‌ترین بار (در صورت ثبت موقعیت)</option><option value="newest">جدیدترین بار</option><option value="fareLow">کرایه کمتر</option><option value="fareHigh">کرایه بیشتر</option></select></div></div>
@@ -122,4 +137,24 @@ function renderAdmin(){
 function adminSetLoadStatus(id,status){updateLoad(id,x=>({...x,status}));renderAdmin();alert(status==="cancelled"?"بار در نمونه لغو شد.":"بار به فهرست بار آزاد برگشت.");}
 
 buildCats();$("dVehicle").innerHTML=["نیسان","خاور / ایسوزو","تک و ده‌چرخ","لبه‌دار، نیم‌لبه و کفی","تریلی چادری داخلی","تریلی چادری ترانزیت","تریلی کمپرسی","خاور مسقف"].map(v=>`<option>${safe(v)}</option>`).join("");updateSmartCardField();renderLoads();
-</script></body></html>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installAppBtn");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.classList.remove("hidden");
+});
+if (installButton) installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.classList.add("hidden");
+});
+window.addEventListener("appinstalled", () => installButton?.classList.add("hidden"));
+</script>
+</body></html>
