@@ -1,0 +1,66 @@
+name: Validate demo site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate HTML metadata and required sections
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          source = Path("index.html").read_text(encoding="utf-8")
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.html_attrs = None
+                  self.ids = set()
+                  self.forms = set()
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "html":
+                      self.html_attrs = attrs
+                  if "id" in attrs:
+                      self.ids.add(attrs["id"])
+                  if tag == "form" and "id" in attrs:
+                      self.forms.add(attrs["id"])
+
+          p = Check()
+          p.feed(source)
+          assert p.html_attrs and p.html_attrs.get("lang") == "fa", "html lang must be fa"
+          assert p.html_attrs.get("dir") == "rtl", "html dir must be rtl"
+          for required in ("loadForm", "driverForm", "reportForm"):
+              assert required in p.forms, f"Missing required form: {required}"
+          assert "<script>" in source and "</script>" in source, "Inline application script missing"
+          assert "سنگین‌سواران ایران‌زمین" in source, "Project title missing"
+          print("HTML structure checks passed.")
+          PY
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", source, re.S | re.I)
+          if not scripts:
+              raise SystemExit("No inline JavaScript found")
+          Path("/tmp/site-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
+          print(f"Extracted {len(scripts)} inline script block(s).")
+          PY
+          node --check /tmp/site-inline.js
