@@ -1,140 +1,125 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b3b">
-<title>بارماجماعت سنگین سوار | نسخه نمایشی</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="سنگین‌سواران ایران‌زمین؛ سامانه آزمایشی ثبت و جستجوی بار">
+<meta name="theme-color" content="#12263a">
+<title>سنگین‌سواران ایران‌زمین</title>
 <style>
-:root{--navy:#142b3b;--navy2:#1d3b4e;--gold:#f2b544;--ink:#17232d;--muted:#647482;--bg:#f3f6f8;--line:#e2e8ed;--white:#fff;--green:#16865b;--red:#c94b4b}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{background:linear-gradient(120deg,var(--navy),#24495d);color:#fff;padding:18px 5vw 34px}
-.top{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
-.logo{width:46px;height:46px;border-radius:14px;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-size:25px}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.ghost{border:1px solid #ffffff50;background:#ffffff12;color:#fff;padding:8px 13px;border-radius:10px}
-.hero{max-width:1180px;margin:34px auto 0;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
-.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.45;margin:0 0 10px}.hero p{color:#d4e0e8;margin:0 0 20px}
-.primary{background:var(--gold);color:#263746;border:0;border-radius:11px;padding:11px 18px;font-weight:800}
-.secondary{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 15px}
-.hero-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:22px}
-.hero-card strong{font-size:32px;color:var(--gold);display:block}
-main{max-width:1180px;margin:-14px auto 50px;padding:0 18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat small,.muted{color:var(--muted)}.stat b{display:block;font-size:25px;color:var(--navy)}
-.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
-aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;height:max-content}
-.sidebtn{width:100%;text-align:right;background:transparent;border:0;padding:11px 12px;border-radius:10px;color:#344654}
-.sidebtn.active,.sidebtn:hover{background:#edf3f6;color:var(--navy);font-weight:bold}
-.content{min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-h2{font-size:22px;margin:0}h3{font-size:17px;margin:0 0 7px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.load{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
-.tag{font-size:12px;padding:3px 9px;border-radius:20px;background:#edf3f6;color:#375166}
-.price{font-size:20px;font-weight:bold;color:var(--navy)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.smallbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
-label{font-size:13px;font-weight:bold;color:#405260}
-input,select,textarea{border:1px solid #d5dfe6;border-radius:10px;padding:10px 11px;background:#fff;min-width:0}
-textarea{min-height:80px;resize:vertical}
-.notice{background:#fff8e8;border:1px solid #f2dfb6;color:#74531b;border-radius:12px;padding:12px;margin:12px 0;font-size:13px}
-.hidden{display:none!important}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);background:#f8fafb}
-.badge{display:inline-block;background:#eaf6f0;color:var(--green);padding:2px 9px;border-radius:20px;font-size:12px}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
-.modalback{position:fixed;inset:0;background:#07131dcc;display:grid;place-items:center;padding:16px;z-index:5}
-.modal{background:#fff;border-radius:18px;padding:22px;max-width:440px;width:100%}
-@media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:25px}.hero-card{display:none}.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:5px;padding:8px}.sidebtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px}.stat b{font-size:19px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}form{grid-template-columns:1fr}.field.full{grid-column:auto}}
+:root{--navy:#12263a;--blue:#1d5f91;--gold:#f2b544;--bg:#f4f7fa;--card:#fff;--text:#172535;--muted:#617285;--border:#dce5ed}
+*{box-sizing:border-box}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b544;outline-offset:2px}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+header{background:linear-gradient(120deg,#102336,#205c88);color:#fff;padding:20px 16px}header .wrap{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:800}.brand small{display:block;font-size:.78rem;color:#d2e4f3;font-weight:400}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:bold;background:var(--gold);color:#182b3c}
+button.secondary{background:#e7eef5;color:#18354d}button.dark{background:var(--navy);color:white}button.danger{background:#ffe4e4;color:#8a2020}
+main{max-width:1050px;margin:auto;padding:16px}.hero{background:white;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:16px}.hero h1{margin:0 0 8px;font-size:1.45rem}.hero p{color:var(--muted);margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:14px}.cat{display:flex;align-items:center;gap:10px;min-height:75px;text-align:right;background:white;border:1px solid var(--border);color:var(--text)}.cat.active{border:2px solid var(--blue);background:#eaf4fc}.cat span{font-size:1.5rem}.cat strong{display:block}.cat small{color:var(--muted)}
+h2{font-size:1.15rem;margin:0 0 12px}label{display:block;font-weight:bold;font-size:.9rem;margin-bottom:4px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7e1;border-radius:9px;background:white;font:inherit;margin-bottom:10px}textarea{min-height:75px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.load{border:1px solid var(--border);border-radius:12px;background:#fff;padding:13px;margin:10px 0}.load h3{margin:0 0 6px;font-size:1rem}.meta{color:var(--muted);font-size:.85rem}.price{font-weight:bold;color:#14643b}.empty{padding:20px;text-align:center;color:var(--muted)}
+.notice{background:#fff8e6;border:1px solid #f0d18b;border-radius:10px;padding:10px;font-size:.86rem;margin:10px 0}.status{padding:4px 8px;border-radius:20px;background:#e8f5e9;color:#206335;font-size:.8rem}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.8rem}.hidden{display:none!important}
+.weatherbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.weatherbox strong{font-size:1.4rem}
+@media(max-width:520px){header .wrap{align-items:flex-start}nav button{font-size:.8rem;padding:8px}.hero h1{font-size:1.2rem}main{padding:10px}}
 </style>
 </head>
 <body>
-<header>
- <div class="top">
-  <div class="brand"><div class="logo">🚛</div><div>بارماجماعت<br><span style="color:#f2b544">سنگین سوار</span></div></div>
-  <nav><button onclick="showPage('loads')">مشاهده بارها</button><button onclick="showPage('post')">ثبت بار</button><button onclick="showPage('driver')">پنل راننده</button><button onclick="showPage('owner')">پنل صاحب بار</button></nav>
- </div>
- <div class="hero">
-  <div><h1>بار مناسب، راننده مطمئن؛<br>یک مسیر روشن برای حمل بار</h1><p>سامانه ارتباط صاحبان بار و رانندگان خودروهای سنگین، با توافق شفاف و کمیسیون مشخص.</p><button class="primary" onclick="showPage('loads')">دیدن بارهای ثبت‌شده</button></div>
-  <div class="hero-card"><strong>۱٪</strong><b>مجموع کمیسیون معامله</b><p style="color:#d4e0e8;margin-bottom:0">۰٫۵٪ سهم صاحب بار + ۰٫۵٪ سهم راننده، پس از توافق کرایه</p></div>
- </div>
-</header>
+<header><div class="wrap"><div class="brand">🚛 سنگین‌سواران ایران‌زمین<small>نسخه نمایشی PRO · آماده‌سازی برای اتصال به سرور</small></div>
+<nav><button onclick="showPanel('loads')">جستجوی بار</button><button onclick="showPanel('register')">ثبت بار</button><button onclick="showPanel('weather')">هواشناسی</button><button onclick="showPanel('driver')">عضویت راننده</button><button onclick="showPanel('tracking')">ردیابی (نمونه)</button><button onclick="showPanel('report')">گزارش تخلف</button></nav></div></header>
 <main>
- <div class="stats">
-  <div class="stat"><small>بارهای نمونه فعال</small><b id="loadCount">۳</b></div>
-  <div class="stat"><small>کمیسیون هر طرف</small><b>۰٫۵٪</b></div>
-  <div class="stat"><small>وضعیت سامانه</small><b style="font-size:17px">نسخه نمایشی</b></div>
- </div>
- <div class="layout">
-  <aside>
-   <button class="sidebtn active" data-page="loads" onclick="showPage('loads')">🔎 بارهای موجود</button>
-   <button class="sidebtn" data-page="post" onclick="showPage('post')">＋ ثبت بار (صاحب بار)</button>
-   <button class="sidebtn" data-page="driver" onclick="showPage('driver')">🚚 پنل راننده</button>
-   <button class="sidebtn" data-page="owner" onclick="showPage('owner')">📦 پنل صاحب بار</button>
-   <button class="sidebtn" data-page="admin" onclick="showPage('admin')">⚙ مدیریت</button>
-  </aside>
-  <section class="content">
-   <div id="page-loads">
-    <div class="section-head"><div><h2>بارهای قابل درخواست</h2><div class="muted">راننده فقط برای بار مشخص درخواست حمل می‌فرستد.</div></div><input id="search" placeholder="جست‌وجوی مبدأ یا مقصد" oninput="renderLoads()" style="max-width:220px"></div>
-    <div class="grid" id="loads"></div>
-   </div>
-   <div id="page-post" class="panel hidden">
-    <div class="section-head"><div><h2>ثبت بار جدید</h2><div class="muted">این بخش فقط برای صاحب کالا یا شرکت باربری است.</div></div></div>
-    <form id="postForm">
-     <div class="field"><label>نام شرکت / صاحب بار</label><input required placeholder="نام مجموعه یا شخص"></div>
-     <div class="field"><label>شماره تماس</label><input required inputmode="tel" placeholder="09xxxxxxxxx"></div>
-     <div class="field"><label>مبدأ بار</label><input required placeholder="مثلاً بندرعباس"></div>
-     <div class="field"><label>مقصد بار</label><input required placeholder="مثلاً تهران"></div>
-     <div class="field"><label>نوع بار</label><input required placeholder="مثلاً سیمان، آهن، مواد غذایی"></div>
-     <div class="field"><label>نوع خودرو</label><select><option>تریلی</option><option>کامیون تک</option><option>کامیون جفت</option><option>کمپرسی</option><option>کفی</option><option>یخچالی</option><option>مخزن‌دار</option></select></div>
-     <div class="field"><label>وزن تقریبی (تن)</label><input type="number" min="1" required placeholder="مثلاً ۲۴"></div>
-     <div class="field"><label>کرایه پیشنهادی (تومان)</label><input type="number" min="0" placeholder="قابل مذاکره"></div>
-     <div class="field full"><label>توضیحات بار</label><textarea placeholder="زمان بارگیری، شرایط بار و توضیحات لازم"></textarea></div>
-     <div class="field full"><button class="primary" type="submit">ثبت نمایشی بار</button></div>
-    </form>
-    <div class="notice">نسخه نمایشی: اطلاعات فرم فقط در همین مرورگر نگهداری می‌شود و هنوز به سرور یا پنل واقعی متصل نیست.</div>
-   </div>
-   <div id="page-driver" class="panel hidden">
-    <h2>پنل راننده</h2><p class="muted">راننده می‌تواند بارها را ببیند و برای هر بار مشخص درخواست بفرستد؛ امکان ثبت آگهی بار یا اعلام آمادگی عمومی وجود ندارد.</p>
-    <div class="notice">برای نسخه عملیاتی، ورود با شماره موبایل و احراز هویت راننده و مدارک خودرو باید به سرور متصل شود.</div>
-    <div id="driverRequests">هنوز درخواستی در این نشست ثبت نشده است.</div>
-   </div>
-   <div id="page-owner" class="panel hidden">
-    <h2>پنل صاحب بار</h2><p class="muted">مدیریت بارهای ثبت‌شده و بررسی درخواست‌های رانندگان.</p>
-    <div id="ownerLoads"></div>
-   </div>
-   <div id="page-admin" class="panel hidden">
-    <h2>پنل مدیریت سامانه</h2><p class="muted">نمای کلی برای مدیر سایت.</p>
-    <div class="grid">
-     <div class="load"><small class="muted">تعداد بارهای نمایشی</small><div class="price" id="adminLoadCount">۳</div></div>
-     <div class="load"><small class="muted">درخواست‌های ثبت‌شده در این نشست</small><div class="price" id="requestCount">۰</div></div>
-    </div>
-    <div class="notice">پنل مدیریت واقعی باید با حساب مدیر، سطح دسترسی امن، گزارش پرداخت‌ها، مدیریت کاربران و ثبت رویدادها پیاده‌سازی شود. این صفحه در حال حاضر فقط نمایشی است.</div>
-   </div>
-  </section>
- </div>
-</main>
-<footer>بارماجماعت سنگین سوار · نسخه نمایشی اولیه · sanginsavar.ir (دامنه هنوز خریداری و تأیید نشده)</footer>
-<div id="modal" class="modalback hidden" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="section-head"><h3>ارسال درخواست حمل</h3><button class="smallbtn" onclick="closeModal()">✕</button></div><div id="modalInfo" class="muted"></div><div class="field"><label>نام راننده</label><input id="driverName" placeholder="نام و نام خانوادگی"></div><div class="field"><label>شماره تماس</label><input id="driverPhone" inputmode="tel" placeholder="09xxxxxxxxx"></div><div class="field"><label>پیشنهاد کرایه (تومان)</label><input id="driverPrice" type="number" min="0" placeholder="مبلغ پیشنهادی"></div><button class="primary" style="width:100%;margin-top:14px" onclick="sendRequest()">ثبت درخواست نمایشی</button><p class="muted" style="font-size:12px">ارسال درخواست به معنی توافق نهایی یا آزاد شدن شماره تماس نیست.</p></div></div>
+<section class="hero"><h1>بارت را ثبت کن؛ بار مناسب را پیدا کن</h1><p>نسخه نمایشی PRO؛ امکانات این صفحه برای ارزیابی تجربه کاربری است. اطلاعات بین کاربران و دستگاه‌ها همگام نمی‌شود و هیچ بار یا راننده‌ای تأییدشده نیست.</p><div class="grid"><button onclick="showPanel('register')">➕ ثبت اعلام بار</button><button class="secondary" onclick="showPanel('loads')">🔎 جستجوی بارهای ثبت‌شده</button></div></section>
+<section class="card" id="categories"><h2>دسته‌های اعلام بار</h2><div class="grid" id="catGrid"></div></section>
+<section class="card" id="loadsPanel"><h2>🔎 جستجوی بار</h2><div class="formgrid"><div><label>نوع خدمات</label><select id="searchMode" onchange="renderLoads()"><option value="all">شهری و بین‌شهری</option><option value="city">شهری</option><option value="road">بین‌شهری</option></select></div><div><label>مبدأ</label><input id="searchFrom" placeholder="مثلاً تهران"></div><div><label>مقصد</label><input id="searchTo" placeholder="مثلاً بندرعباس"></div></div><button class="dark" onclick="renderLoads()">جستجو</button><button class="secondary" onclick="clearSearch()">پاک کردن فیلتر</button>
+<div class="formgrid" style="margin-top:10px"><div><label>ترتیب نمایش بارها</label><select id="loadSort" onchange="renderLoads()"><option value="closest">نزدیک‌ترین بار (در صورت ثبت موقعیت)</option><option value="newest">جدیدترین بار</option><option value="fareLow">کرایه کمتر</option><option value="fareHigh">کرایه بیشتر</option></select></div></div>
+<div class="notice"><button class="secondary" onclick="setDriverLocation()">📍 تعیین موقعیت من (راننده)</button>
+<label style="margin-top:10px"><input type="checkbox" id="nearOnly" style="width:auto" onchange="renderLoads()"> فقط بارهای نزدیک من (تا ۲۰۰ کیلومتر)</label>
+<div id="driverLocStatus" class="meta">برای اولویت‌بندی بارهای نزدیک، اجازه موقعیت مکانی گوشی را بدهید. فاصله‌ها در این نمونه مستقیم و تقریبی هستند، نه فاصله جاده‌ای.</div></div>
+<div id="loadList"></div></section>
+<section class="card hidden" id="registerPanel"><h2>📝 ثبت اعلام بار</h2><form id="loadForm"><div class="formgrid"><div><label>نوع خدمات</label><select id="freightMode" onchange="updateLoadVehicles()"><option value="road">بین‌شهری</option><option value="city">شهری</option></select></div><div><label>دسته خودرو</label><select id="vehicle" required></select></div><div><label>مبدأ</label><input id="origin" required placeholder="شهر یا محل بارگیری"></div><div><label>مقصد</label><input id="destination" required placeholder="شهر یا محل تخلیه"></div><div><label>نوع بار</label><input id="cargo" required placeholder="مثلاً سیمان، میلگرد، محصولات"></div><div><label>وزن تقریبی (تن)</label><input id="weight" type="number" min="0" step="0.1" placeholder="اختیاری"></div><div><label>زمان بارگیری</label><input id="loadingDate" type="datetime-local"></div><div><label>نوع بارگیری</label><select id="loadingType"><option>نامشخص / توافقی</option><option>دستی</option><option>لیفتراک</option><option>جرثقیل</option><option>بارگیری با صاحب بار</option></select></div><div><label>کرایه پیشنهادی (تومان)</label><input id="fare" type="number" min="0" required></div><div><label>قیمت</label><select id="priceType"><option>قطعی</option><option>قابل مذاکره</option></select></div><div><label>نام/عنوان صاحب بار</label><input id="owner" placeholder="اختیاری"></div><div><label>شماره تماس</label><input id="phone" inputmode="tel" pattern="[0-9+\- ]{8,15}" placeholder="اختیاری"></div><div><label>بار برگشت هم دارید؟</label><select id="returnLoad"><option value="no">خیر</option><option value="yes">بله، بار برگشت موجود است</option><option value="search">راننده برای برگشت بار می‌خواهد</option></select></div></div>
+<div class="notice"><button type="button" class="secondary" onclick="setPickupLocation()">📍 ثبت موقعیت دقیق محل بارگیری</button><div id="pickupLocStatus" class="meta">ثبت موقعیت بارگیری برای نشان دادن بار به رانندگان نزدیک مفید است (اختیاری).</div></div>
+<label>توضیحات</label><textarea id="details" placeholder="وزن، شرایط، زمان بارگیری و..."></textarea><button type="submit">ثبت بار نمایشی</button></form><div class="notice">⚠️ نسخه نمایشی: بارها فقط در همین مرورگر ذخیره می‌شوند. برای استفاده عمومی، سرور، پایگاه داده و احراز هویت باید راه‌اندازی و آزمایش شوند.</div></section>
+<section class="card hidden" id="driverPanel"><h2>👨‍✈️ عضویت راننده (نمونه)</h2>
+<form id="driverForm"><div class="formgrid"><div><label>نوع فعالیت</label><select id="dMode" onchange="updateDriverFields()"><option value="road">بین‌شهری</option><option value="city">شهری</option></select></div>
+<div><label>نام و نام خانوادگی</label><input id="dName" required></div>
+<div><label>شماره موبایل</label><input id="dPhone" inputmode="tel" required placeholder="شماره همراه"></div>
+<div id="nationalField"><label>کد ملی (برای بین‌شهری)</label><input id="dNational" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="۱۰ رقم کد ملی"></div>
+<div><label>شماره پلاک خودرو</label><input id="dPlate" required placeholder="شماره پلاک"></div>
+<div id="smartCardField"><label>شماره کارت هوشمند خودرو (در صورت داشتن)</label><input id="dSmart" placeholder="در صورت موجود بودن وارد کنید"></div>
+<div><label>نوع خودرو</label><select id="dVehicle"></select></div>
+<div><label>شهر محل فعالیت</label><input id="dCity" required placeholder="مثلاً تهران، مشهد، اصفهان"></div>
+</div><label style="display:block;margin-top:12px"><input id="dConsent" type="checkbox" required style="width:auto"> تأیید می‌کنم اطلاعات واردشده متعلق به من است و قوانین اولیه سامانه را می‌پذیرم.</label><button type="submit">ثبت اطلاعات راننده</button></form>
+<div id="driverStatus" class="notice">این ثبت نمونه فقط روی همین مرورگر ذخیره می‌شود؛ تأیید هویت یا استعلام رسمی انجام نمی‌شود.</div></section>
+<section class="card hidden" id="trackingPanel"><h2>📍 اشتراک موقعیت پس از توافق (نمونه)</h2><p>اشتراک موقعیت فقط برای حمل توافق‌شده و با اجازه راننده فعال می‌شود؛ در این نسخه دکمه‌ها نمایشی هستند و موقعیت زنده به صاحب بار منتقل نمی‌شود.</p>
+<button onclick="trackingDemo(true)">فعال‌سازی اشتراک موقعیت</button><button class="secondary" onclick="trackingDemo(false)">پایان اشتراک موقعیت</button><div id="trackState" class="notice">اشتراک موقعیت خاموش است.</div></section>
+<section class="card hidden" id="reportPanel"><h2>🚩 گزارش تخلف (نمونه)</h2><form id="reportForm"><div class="formgrid"><div><label>نوع گزارش</label><select id="reportType"><option>حساب جعلی</option><option>بار مشکوک</option><option>رفتار نامناسب</option><option>توافق یا کرایه خلاف</option><option>سایر</option></select></div><div><label>شماره تماس/شناسه طرف (اختیاری)</label><input id="reportTarget"></div></div><label>شرح گزارش</label><textarea id="reportText" required></textarea><button type="submit">ثبت گزارش (محلی)</button></form><div id="reportStatus"></div></section>
+
+<section class="card hidden" id="weatherPanel"><h2>🌦️ هواشناسی</h2><div class="formgrid"><div><label>شهر</label><select id="city"><option value="35.6892,51.3890">تهران</option><option value="32.6546,51.6680">اصفهان</option><option value="29.5918,52.5837">شیراز</option><option value="36.2605,59.6168">مشهد</option><option value="38.0962,46.2738">تبریز</option><option value="27.1865,56.2808">بندرعباس</option><option value="34.3142,47.0650">کرمانشاه</option><option value="31.3183,48.6706">اهواز</option></select></div></div><button onclick="weather()">دریافت وضعیت هوا و هشدارهای احتمالی</button><div id="weatherResult" class="weatherbox"></div><div id="weatherAlerts" class="notice">پس از دریافت هواشناسی، هشدارهای احتمالی بارندگی و باد نمایش داده می‌شود. این هشدارها پیش‌بینی خودکار هستند، نه هشدار رسمی.</div>
+<h3>🛣️ پیگیری وضعیت جاده‌ها</h3><div class="grid"><button class="secondary" onclick="openRoadInfo()">📞 سامانه ۱۴۱ و وضعیت راه‌ها</button><button class="secondary" onclick="openWeatherInfo()">🌦️ سازمان هواشناسی</button></div>
+<h3>📰 خبرها و نکات رانندگان</h3><div class="notice"><b>یادآوری:</b> پیش از حرکت، مسیر را از سامانه رسمی ۱۴۱ بررسی کنید؛ این بخش هنوز به فید زنده خبر و ترافیک متصل نیست.</div><ul><li>پیش از حرکت از وضعیت انسداد، برف و باران مسیر مطمئن شوید.</li><li>در باد شدید، بار را دوباره مهار و سرعت را کاهش دهید.</li><li>در شرایط دید کم، فاصله ایمن را بیشتر کنید و از توقف در محل خطرناک خودداری کنید.</li></ul><p class="meta">هواشناسی آنلاین از Open-Meteo دریافت می‌شود. هشدار رسمی جاده، سیل و خبر زنده هنوز متصل نشده است.</p></section>
+
+<section class="card hidden" id="adminPanel"><h2>🛠️ پنل مدیریت (نسخه آزمایشی)</h2><div class="notice">این پنل فقط اطلاعات ذخیره‌شده در همین مرورگر را می‌خواند؛ ورود مدیر، سرور، و دسترسی بین کاربران هنوز فعال نیست. برای استفاده واقعی، پنل باید پشت ورود امن مدیر قرار بگیرد.</div>
+<div class="grid" id="adminStats"></div><h3>🚛 مدیریت بارها</h3><div class="formgrid"><div><label>فیلتر وضعیت بار</label><select id="adminLoadFilter" onchange="renderAdmin()"><option value="all">همه وضعیت‌ها</option><option value="open">بار آزاد</option><option value="agreed">توافق‌شده</option><option value="delivered">تحویل‌شده</option><option value="cancelled">لغوشده</option></select></div></div><div id="adminLoads"></div><h3>👨‍✈️ رانندگان ثبت‌شده (محلی)</h3><div id="adminDrivers"></div><h3>🚩 گزارش‌های تخلف (محلی)</h3><div id="adminReports"></div></section>
+<section class="card"><h2>🛡️ امنیت و شفافیت</h2><ul><li>از این نمونه هیچ رمز عبور درخواست نمی‌شود؛ ثبت اطلاعات نمونه فقط در همین مرورگر انجام می‌شود و احراز هویت واقعی فعال نیست.</li><li>ثبت نمونه، قالب موبایل و اطلاعات ضروری را کنترل می‌کند و تکراری بودن موبایل/پلاک را در همین مرورگر هشدار می‌دهد.</li><li>ورودی‌ها در نمایش به‌صورت متن درج می‌شوند و HTML کاربران اجرا نمی‌شود.</li><li>امنیت واقعی مانند HTTPS، ورود امن، محدودسازی درخواست‌ها، کنترل دسترسی و پشتیبان‌گیری فقط پس از راه‌اندازی سرور قابل پیاده‌سازی و آزمایش است.</li></ul><div class="notice">این نسخه نمایشی است؛ بارها واقعی یا تأییدشده نیستند و ذخیره آن‌ها فقط در مرورگر همین دستگاه انجام می‌شود.</div></section>
+<section class="notice" style="max-width:1050px;margin:0 auto 12px">این نسخه هنوز سامانه عملیاتی نیست: ورود امن، پیامک، پایگاه داده مرکزی، پرداخت، پنل مدیر محافظت‌شده و ردیابی واقعی باید جداگانه پیاده‌سازی و آزمون شوند. لطفاً اطلاعات حساس واقعی وارد نکنید.</section></main><footer>سنگین‌سواران ایران‌زمین · نسخه نمایشی PRO · اطلاعات این صفحه واقعی و سراسری نیست</footer>
 <script>
-const sample=[
-{id:1,from:"بندرعباس",to:"اصفهان",cargo:"ورق فولادی",vehicle:"کفی",weight:"۲۴",price:"قابل مذاکره",owner:"شرکت نمونه جنوب"},
-{id:2,from:"بندرعباس",to:"تهران",cargo:"مواد غذایی بسته‌بندی",vehicle:"یخچالی",weight:"۱۸",price:"۴۸٬۰۰۰٬۰۰۰",owner:"باربری نمونه"},
-{id:3,from:"سیرجان",to:"بندرعباس",cargo:"سنگ معدنی",vehicle:"کمپرسی",weight:"۲۵",price:"۳۲٬۰۰۰٬۰۰۰",owner:"صاحب بار نمونه"}
+const categories=[
+"خاور، نیسان، ایسوزو","تک و ده‌چرخ","لبه‌دار، نیم‌لبه و کفی","تریلی چادری داخلی","تریلی چادری ترانزیت","تریلی کمپرسی","خاور مسقف"
 ];
-let loads=[...sample],requests=[],selected=null;
-function renderLoads(){let q=(document.getElementById('search')?.value||'').trim();let data=loads.filter(x=>(x.from+x.to+x.cargo).includes(q));document.getElementById('loads').innerHTML=data.map(x=>`<article class="load"><div class="section-head"><h3>${x.from} ← ${x.to}</h3><span class="badge">فعال</span></div><div class="tags"><span class="tag">${x.vehicle}</span><span class="tag">${x.weight} تن</span><span class="tag">${x.cargo}</span></div><p class="muted">صاحب بار: ${x.owner}</p><div class="price">${x.price==='قابل مذاکره'?x.price:x.price+' تومان'}</div><div class="actions"><button class="secondary" onclick="openRequest(${x.id})">درخواست حمل این بار</button></div></article>`).join('')||'<p class="muted">باری با این مشخصات پیدا نشد.</p>';document.getElementById('loadCount').textContent=loads.length.toLocaleString('fa-IR');document.getElementById('adminLoadCount').textContent=loads.length.toLocaleString('fa-IR')}
-function showPage(p){document.querySelectorAll('[id^="page-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.sidebtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='owner')renderOwner();if(p==='driver')renderDriver();if(p==='admin')document.getElementById('requestCount').textContent=requests.length.toLocaleString('fa-IR')}
-function openRequest(id){selected=loads.find(x=>x.id===id);document.getElementById('modalInfo').textContent=`درخواست برای بار ${selected.from} به ${selected.to} · ${selected.cargo}`;document.getElementById('modal').classList.remove('hidden')}
-function closeModal(){document.getElementById('modal').classList.add('hidden')}
-function sendRequest(){let n=document.getElementById('driverName').value.trim(),p=document.getElementById('driverPhone').value.trim(),v=document.getElementById('driverPrice').value;if(!n||!p||!v){alert('لطفاً نام، شماره تماس و پیشنهاد کرایه را وارد کنید.');return}requests.push({load:selected,driver:n,phone:p,price:Number(v)});closeModal();alert('درخواست نمایشی ثبت شد. در نسخه واقعی، صاحب بار پس از بررسی می‌تواند پیشنهاد را بپذیرد یا مذاکره کند.');showPage('driver')}
-document.getElementById('postForm').addEventListener('submit',e=>{e.preventDefault();let f=[...e.target.querySelectorAll('input,select,textarea')];loads.unshift({id:Date.now(),owner:f[0].value,phone:f[1].value,from:f[2].value,to:f[3].value,cargo:f[4].value,vehicle:f[5].value,weight:f[6].value,price:f[7].value?Number(f[7].value).toLocaleString('fa-IR'):'قابل مذاکره'});e.target.reset();renderLoads();alert('بار به‌صورت نمایشی به فهرست اضافه شد.');showPage('loads')});
-function renderDriver(){document.getElementById('driverRequests').innerHTML=requests.length?requests.map(r=>`<div class="load" style="margin-top:10px"><b>${r.load.from} ← ${r.load.to}</b><p>پیشنهاد شما: ${r.price.toLocaleString('fa-IR')} تومان</p><span class="tag">در انتظار بررسی صاحب بار (نمایشی)</span></div>`).join(''):'هنوز درخواستی در این نشست ثبت نشده است.'}
-function renderOwner(){document.getElementById('ownerLoads').innerHTML=loads.map(l=>`<div class="load" style="margin-top:10px"><b>${l.from} ← ${l.to}</b><p class="muted">${l.cargo} · ${l.vehicle}</p><span class="tag">${requests.filter(r=>r.load.id===l.id).length.toLocaleString('fa-IR')} درخواست</span></div>`).join('')}
-renderLoads();
-</script>
-</body></html>
+const icons=["🚚","🚛","🛻","🚛","🚛","🚜","📦"];
+let selected="همه دسته‌ها";
+const cityCategories=["نیسان","وانت","خاور مسقف","کامیونت","ماشین بار شهری دیگر"];
+const $=id=>document.getElementById(id);
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateLoadVehicles(){let mode=$("freightMode")?.value||"road";let list=mode==="city"?cityCategories:categories;$("vehicle").innerHTML=list.map(c=>`<option>${safe(c)}</option>`).join("");}
+function updateDriverFields(){let city=$("dMode").value==="city";$("nationalField").classList.toggle("hidden",city);$("dNational").required=!city;$("smartCardField").classList.toggle("hidden",city);$("dSmart").required=false;let list=city?cityCategories:categories;$("dVehicle").innerHTML=list.map(c=>`<option>${safe(c)}</option>`).join("");}
+function buildCats(){ $("catGrid").innerHTML=`<button class="cat ${selected==="همه دسته‌ها"?"active":""}" onclick="selectCat('همه دسته‌ها')"><span>📦</span><div><strong>همه بارها</strong><small>نمایش همه دسته‌ها</small></div></button>`+categories.map((c,i)=>`<button class="cat ${selected===c?"active":""}" onclick="selectCat('${safe(c)}')"><span>${icons[i]}</span><div><strong>${safe(c)}</strong><small>اعلام بار مستقل</small></div></button>`).join("");$("vehicle").innerHTML=categories.map(c=>`<option>${safe(c)}</option>`).join("");updateLoadVehicles();updateDriverFields();}
+let driverGPS=null, pickupGPS=null;
+// اطلاعات شخصی و گزارش‌ها در نسخه نمایشی فقط تا زمان باز بودن همین صفحه در حافظه می‌مانند.
+let sessionDrivers=[], sessionReports=[];
+function getGPS(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error("location unavailable"));navigator.geolocation.getCurrentPosition(pos=>resolve({lat:pos.coords.latitude,lon:pos.coords.longitude}),err=>reject(err),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+async function setDriverLocation(){try{driverGPS=await getGPS();$("driverLocStatus").textContent="موقعیت شما ثبت شد؛ بارهای نزدیک بر اساس فاصله مرتب می‌شوند.";renderLoads()}catch{$("driverLocStatus").textContent="موقعیت دریافت نشد. مجوز مکان‌یابی گوشی و HTTPS را بررسی کنید."}}
+async function setPickupLocation(){try{pickupGPS=await getGPS();$("pickupLocStatus").textContent="موقعیت محل بارگیری ثبت شد."; }catch{$("pickupLocStatus").textContent="موقعیت دریافت نشد. مجوز مکان‌یابی را بررسی کنید."}}
+function distanceKm(a,b){const rad=x=>x*Math.PI/180;let dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),lat1=rad(a.lat),lat2=rad(b.lat);let q=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function getLoads(){try{let a=JSON.parse(localStorage.getItem("heavyLoads")||"[]");let changed=false;a=a.map((x,i)=>{if(!x.id){x.id="legacy-"+(i+1)+"-"+String(x.date||"").replace(/[^0-9]/g,"");changed=true}if(!x.status){x.status="open";changed=true}if(!x.offers){x.offers=[];changed=true}return x});if(changed)localStorage.setItem("heavyLoads",JSON.stringify(a));return a}catch{return[]}}
+function saveLoads(a){localStorage.setItem("heavyLoads",JSON.stringify(a))}
+function updateLoad(id,fn){let a=getLoads(),i=a.findIndex(x=>x.id===id);if(i<0)return;a[i]=fn(a[i]);saveLoads(a);renderLoads()}
+function offerFare(id){let load=getLoads().find(x=>x.id===id);if(!load||load.status==="agreed"||load.status==="delivered"){alert("این بار دیگر برای پیشنهاد کرایه باز نیست.");return}let amount=Number(prompt("کرایه پیشنهادی خود را به تومان وارد کنید:",String(load.fare||"")));if(!Number.isFinite(amount)||amount<=0){alert("مبلغ معتبر وارد نشد.");return}let driver=prompt("نام راننده یا شناسه (اختیاری):","")||"راننده";updateLoad(id,x=>({...x,offers:[...(x.offers||[]),{id:Date.now(),driver,amount,date:new Date().toLocaleString("fa-IR"),status:"pending"}]}));alert("پیشنهاد کرایه ثبت شد (در این نسخه آزمایشی فقط همین مرورگر ذخیره می‌شود).")}
+function acceptOffer(loadId,offerId){updateLoad(loadId,x=>{if(x.status==="agreed"||x.status==="delivered")return x;let chosen=(x.offers||[]).find(o=>o.id===offerId&&o.status==="pending");if(!chosen)return x;return {...x,status:"agreed",agreedFare:chosen.amount,chosenOffer:offerId,offers:(x.offers||[]).map(o=>({...o,status:o.id===offerId?"accepted":"closed"}))}});alert("توافق نمونه ثبت شد؛ بار از فهرست بارهای آزاد خارج و کرایه توافقی ثبت شد.")}
+function rejectOffer(loadId,offerId){updateLoad(loadId,x=>({...x,offers:(x.offers||[]).map(o=>o.id===offerId?({...o,status:"rejected"}):o)}))}
+function finishLoad(loadId){updateLoad(loadId,x=>x.status==="agreed"?({...x,status:"delivered",deliveredAt:new Date().toLocaleString("fa-IR")}):x);alert("وضعیت بار در نمونه به انجام‌شده تغییر کرد.")}
+function selectCat(c){selected=c;buildCats();renderLoads();showPanel("loads");}
+function renderLoads(){let loads=getLoads(),f=$("searchFrom").value.trim().toLowerCase(),t=$("searchTo").value.trim().toLowerCase(),nearOnly=$("nearOnly")?.checked;
+let modeFilter=$("searchMode")?.value||"all";loads=loads.filter(x=>(modeFilter==="all"||x.mode===modeFilter)&&(selected==="همه دسته‌ها"||x.vehicle===selected)&&(!f||x.origin.toLowerCase().includes(f))&&(!t||x.destination.toLowerCase().includes(t)));
+loads=loads.map(x=>({...x,distance:(driverGPS&&x.pickupGPS)?distanceKm(driverGPS,x.pickupGPS):null}));
+if(nearOnly){if(!driverGPS){$("loadList").innerHTML='<div class="empty">اول موقعیت راننده را با دکمه «تعیین موقعیت من» ثبت کنید.</div>';return;}loads=loads.filter(x=>x.distance!==null&&x.distance<=200)}
+let sortMode=$("loadSort")?.value||"closest";if(sortMode==="closest"&&driverGPS)loads.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity));else if(sortMode==="newest")loads.reverse();else if(sortMode==="fareLow")loads.sort((a,b)=>(Number(a.fare)||0)-(Number(b.fare)||0));else if(sortMode==="fareHigh")loads.sort((a,b)=>(Number(b.fare)||0)-(Number(a.fare)||0));
+$("loadList").innerHTML=loads.length?loads.map(x=>`<article class="load" style="${x.distance!==null&&x.distance<=200?'border:2px solid #25834d;background:#f0fff5':''}"><h3>${safe(x.origin)} ← ${safe(x.destination)} ${x.distance!==null&&x.distance<=200?'<span class="status" style="background:#d9f6e4;color:#12602c">📍 بار نزدیک شما</span>':''}<span class="status">${safe(({open:"بار آزاد",agreed:"توافق شده",delivered:"تحویل شده",cancelled:"لغو شده"})[x.status||"open"])}</span></h3><div><b>خدمات:</b> ${x.mode==="city"?"شهری":"بین‌شهری"} | <b>خودرو:</b> ${safe(x.vehicle)} | <b>بار:</b> ${safe(x.cargo)}${x.weight?` | <b>وزن:</b> ${safe(x.weight)} تن`:''}</div>${x.loadingDate?`<div class="meta"><b>زمان بارگیری:</b> ${safe(new Date(x.loadingDate).toLocaleString("fa-IR"))}</div>`:''}<div class="meta"><b>بارگیری:</b> ${safe(x.loadingType||"نامشخص")} | <b>قیمت:</b> ${safe(x.priceType||"قطعی")} | <b>برگشت:</b> ${safe(({no:"ندارد",yes:"بار برگشت موجود",search:"راننده دنبال بار برگشت"})[x.returnLoad]||"نامشخص")}</div>${x.distance!==null?`<div class="meta"><b>فاصله محل بارگیری تا شما: ${Math.round(x.distance).toLocaleString("fa-IR")} کیلومتر</b></div>`:''}<div class="price">کرایه ${x.status==="agreed"||x.status==="delivered"?"توافق‌شده":"پیشنهادی"}: ${Number((x.agreedFare??x.fare)).toLocaleString("fa-IR")} تومان</div><div class="meta">${safe(x.owner||"صاحب بار نامشخص")} · ${safe(x.phone||"شماره تماس ثبت نشده")} · ${safe(x.date)}</div><p>${safe(x.details||"")}</p>${x.status==="open"?`<button class="secondary" onclick="offerFare('${safe(x.id)}')">💬 پیشنهاد کرایه</button>`:""}${(x.offers||[]).length?`<div class="notice"><b>پیشنهادهای کرایه (نمونه):</b>${x.offers.map(o=>`<div style="padding:6px 0;border-bottom:1px solid #ddd">${safe(o.driver)}: ${Number(o.amount).toLocaleString("fa-IR")} تومان · ${safe(o.status)} ${x.status==="open"&&o.status==="pending"?`<button onclick="acceptOffer('${safe(x.id)}',${o.id})">قبول</button><button class="secondary" onclick="rejectOffer('${safe(x.id)}',${o.id})">رد</button>`:""}</div>`).join("")}</div>`:""}${x.status==="agreed"?`<button class="secondary" onclick="finishLoad('${safe(x.id)}')">✅ ثبت تحویل بار (نمونه)</button>`:""}</article>`).join(""):`<div class="empty">در این فیلتر باری ثبت نشده است.</div>`}
+$("searchFrom").addEventListener("input",()=>renderLoads());$("searchTo").addEventListener("input",()=>renderLoads());
+function clearSearch(){$("searchFrom").value="";$("searchTo").value="";selected="همه دسته‌ها";buildCats();renderLoads();}
+$("loadForm").addEventListener("submit",e=>{e.preventDefault();let item={id:Date.now()+Math.random().toString(16).slice(2),mode:$("freightMode").value,status:"open",offers:[],vehicle:$("vehicle").value,origin:$("origin").value.trim(),destination:$("destination").value.trim(),cargo:$("cargo").value.trim(),weight:$("weight").value,loadingDate:$("loadingDate").value,loadingType:$("loadingType").value,fare:Number($("fare").value),priceType:$("priceType").value,returnLoad:$("returnLoad").value,owner:$("owner").value.trim(),phone:$("phone").value.trim(),details:$("details").value.trim(),pickupGPS:pickupGPS,date:new Date().toLocaleString("fa-IR")};let arr=getLoads();arr.push(item);saveLoads(arr);pickupGPS=null;e.target.reset();alert("بار در حافظه همین مرورگر ثبت شد.");selected="همه دسته‌ها";buildCats();showPanel("loads");renderLoads();});
+function showPanel(name){["register","weather","driver","tracking","report","admin"].forEach(n=>{let el=$(`${n}Panel`);if(el)el.classList.toggle("hidden",n!==name)});if(name==="loads"){ $("loadsPanel").scrollIntoView({behavior:"smooth",block:"start"});}else {let el=$(`${name}Panel`);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}}
+async function weather(){let [lat,lon]=$("city").value.split(",");$("weatherResult").textContent="در حال دریافت...";$("weatherAlerts").textContent="در حال بررسی شرایط احتمالی...";try{let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&timezone=auto`);if(!r.ok)throw Error("network");let d=await r.json(),c=d.current,day=d.daily;$("weatherResult").innerHTML=`<div><strong>${c.temperature_2m}°</strong><div>دمای فعلی</div></div><div>💧 رطوبت ${c.relative_humidity_2m}%<br>🌧️ بارش فعلی ${c.precipitation} mm<br>💨 باد فعلی ${c.wind_speed_10m} km/h<br>🌡️ امروز ${day.temperature_2m_min[0]} تا ${day.temperature_2m_max[0]}°<br>احتمال بارش ${day.precipitation_probability_max[0]}%<br>🌬️ بیشینه باد امروز ${day.wind_speed_10m_max[0]} km/h</div>`;let alerts=[];if(day.precipitation_probability_max[0]>=70||day.precipitation_sum[0]>=10)alerts.push("🌧️ احتمال بارش بالا یا بارندگی قابل توجه؛ مسیر و وضعیت جاده را بررسی کنید.");if(day.wind_speed_10m_max[0]>=50)alerts.push("💨 باد شدید پیش‌بینی می‌شود؛ برای خودروهای سنگین و بارهای بلند/سبک احتیاط کنید.");if(c.weather_code>=71&&c.weather_code<=77||c.weather_code>=85&&c.weather_code<=86)alerts.push("❄️ احتمال برف؛ قبل از حرکت وضعیت راه و تجهیزات زمستانی را بررسی کنید.");if(c.weather_code>=95)alerts.push("⛈️ احتمال رعدوبرق؛ از توقف در نقاط ناامن پرهیز کنید.");$("weatherAlerts").innerHTML=alerts.length?alerts.join("<br>"):"✅ بر اساس پیش‌بینی فعلی، هشدار خودکار قابل توجهی برای این شهر شناسایی نشد. همچنان اطلاعیه‌های رسمی را بررسی کنید."}catch{$("weatherResult").textContent="دریافت هواشناسی ناموفق بود؛ اینترنت یا دسترسی سرویس را بررسی کنید.";$("weatherAlerts").textContent="هشدارها در دسترس نیستند؛ از منابع رسمی پیگیری کنید."}}
+function openRoadInfo(){window.open("https://141.ir/","_blank","noopener");}
+function openWeatherInfo(){window.open("https://www.irimo.ir/","_blank","noopener");}
+function trackingDemo(on){$("trackState").textContent=on?"اشتراک موقعیت در حالت نمونه روشن شد؛ انتقال زنده فعال نیست.":"اشتراک موقعیت نمونه خاموش شد."}
+function updateSmartCardField(){let isNissan=$("dVehicle").value==="نیسان";$ ("smartCardField").classList.toggle("hidden",isNissan);$ ("dSmart").required=false;if(isNissan)$ ("dSmart").value="";}
+$("dVehicle").addEventListener("change",updateSmartCardField);
+function normalizePhone(v){return v.replace(/[\s-]/g,"").replace(/^\+98/,"0").replace(/^0098/,"0");}
+function validIranNationalCode(code){if(!/^\d{10}$/.test(code)||/^([0-9])\1{9}$/.test(code))return false;let sum=0;for(let i=0;i<9;i++)sum+=Number(code[i])*(10-i);let r=sum%11,check=Number(code[9]);return (r<2? r:11-r)===check;}
+$("driverForm").addEventListener("submit",e=>{e.preventDefault();let vehicle=$("dVehicle").value,mode=$("dMode").value,isNissan=vehicle==="نیسان",phone=normalizePhone($("dPhone").value),national=$("dNational").value.trim(),plate=$("dPlate").value.trim();if(!/^09\d{9}$/.test(phone)){ $("driverStatus").textContent="شماره موبایل معتبر وارد کنید (۱۱ رقم و شروع با ۰۹).";return;}if(mode!=="city"&&!validIranNationalCode(national)){ $("driverStatus").textContent="کد ملی واردشده معتبر به نظر نمی‌رسد؛ لطفاً بررسی کنید.";return;}let existing=sessionDrivers;if(existing.some(x=>x.phone===phone||(national&&x.national===national)||x.plate===plate)){ $("driverStatus").textContent="هشدار: شماره موبایل، کد ملی یا پلاک با یک ثبت قبلی در این مرورگر تکراری است. ثبت متوقف شد.";return;}let profile={mode,name:$ ("dName").value.trim(),phone,national,plate,smart:mode==="city"||isNissan?"":$ ("dSmart").value.trim(),vehicle,city:$ ("dCity").value.trim(),createdAt:new Date().toISOString(),verification:mode==="city"?"تأیید هویت اجباری نیست":"unverified"};delete profile.national;sessionDrivers.push(profile);$("driverStatus").textContent=mode==="city"?"ثبت نمونه شهری انجام شد؛ فقط اطلاعات تماس و خودرو ذخیره شد. هیچ احراز هویت اجباری در این نمونه نیست.":isNissan?"ثبت نمونه نیسان انجام شد؛ موبایل و پلاک ثبت شدند. کارت هوشمند لازم نیست. تأیید پیامکی/رسمی هنوز فعال نیست.":"اطلاعات در این مرورگر ثبت شد. بررسی تکراری‌ها انجام شد، اما احراز هویت رسمی و پیامک هنوز متصل نیست.";e.target.reset();updateSmartCardField();});
+$("reportForm").addEventListener("submit",e=>{e.preventDefault();sessionReports.push({type:$("reportType").value,target:$("reportTarget").value,text:$("reportText").value,date:new Date().toLocaleString("fa-IR")});$("reportStatus").textContent="گزارش در این مرورگر ثبت شد؛ ارسال به مدیر سامانه هنوز فعال نیست.";e.target.reset();});
+
+function renderAdmin(){
+ const loads=getLoads(),drivers=sessionDrivers,reports=sessionReports;
+ const open=loads.filter(x=>(x.status||"open")==="open").length,agreed=loads.filter(x=>x.status==="agreed").length,delivered=loads.filter(x=>x.status==="delivered").length,cancelled=loads.filter(x=>x.status==="cancelled").length;
+ const stats=[["کل بارها",loads.length],["بار آزاد",open],["توافق‌شده",agreed],["تحویل‌شده",delivered],["لغوشده",cancelled],["کمیسیون", "پس از تصویب قرارداد"]];
+ $("adminStats").innerHTML=stats.map(([label,value])=>`<div class="card" style="margin:0"><div class="meta">${safe(label)}</div><strong style="font-size:1.15rem">${safe(value)}</strong></div>`).join("");
+ const filter=$("adminLoadFilter")?.value||"all",filtered=loads.filter(x=>filter==="all"||(x.status||"open")==filter);
+ $("adminLoads").innerHTML=filtered.length?filtered.map(x=>`<div class="load"><b>${safe(x.origin)} ← ${safe(x.destination)}</b><div class="meta">${x.mode==="city"?"شهری":"بین‌شهری"} · ${safe(x.vehicle)} · ${safe(x.cargo)} · وضعیت: ${safe(x.status||"open")} · کرایه: ${Number(x.agreedFare||x.fare||0).toLocaleString("fa-IR")} تومان</div>${x.status==="open"?`<button class="danger" onclick="adminSetLoadStatus('${safe(x.id)}','cancelled')">لغو بار</button>`:x.status==="cancelled"?`<button class="secondary" onclick="adminSetLoadStatus('${safe(x.id)}','open')">بازگرداندن به بار آزاد</button>`:""}</div>`).join(""):`<div class="empty">باری در این وضعیت وجود ندارد.</div>`;
+ $("adminDrivers").innerHTML=drivers.length?drivers.map(d=>`<div class="load"><b>${safe(d.name)}</b> · ${d.mode==="city"?"شهری":"بین‌شهری"} · ${safe(d.vehicle)}<div class="meta">موبایل: ${safe(d.phone)} · شهر: ${safe(d.city)} · پلاک: ${safe(d.plate)} · وضعیت اعتبارسنجی: ${safe(d.verification||"تأییدنشده")}</div></div>`).join(""):`<div class="empty">راننده‌ای در این مرورگر ثبت نشده.</div>`;
+ $("adminReports").innerHTML=reports.length?reports.slice().reverse().map(r=>`<div class="load"><b>${safe(r.type)}</b><div class="meta">هدف: ${safe(r.target||"نامشخص")} · ${safe(r.date||"")}</div><p>${safe(r.text)}</p></div>`).join(""):`<div class="empty">گزارشی ثبت نشده.</div>`;
+}
+function adminSetLoadStatus(id,status){updateLoad(id,x=>({...x,status}));renderAdmin();alert(status==="cancelled"?"بار در نمونه لغو شد.":"بار به فهرست بار آزاد برگشت.");}
+
+buildCats();$("dVehicle").innerHTML=["نیسان","خاور / ایسوزو","تک و ده‌چرخ","لبه‌دار، نیم‌لبه و کفی","تریلی چادری داخلی","تریلی چادری ترانزیت","تریلی کمپرسی","خاور مسقف"].map(v=>`<option>${safe(v)}</option>`).join("");updateSmartCardField();renderLoads();
+</script></body></html>
