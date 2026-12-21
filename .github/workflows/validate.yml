@@ -19,11 +19,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate HTML metadata and required sections
+      - name: Validate HTML structure and safety basics
         run: |
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
+          import re
 
           source = Path("index.html").read_text(encoding="utf-8")
           class Check(HTMLParser):
@@ -31,36 +32,47 @@ jobs:
                   super().__init__()
                   self.html_attrs = None
                   self.ids = set()
+                  self.duplicates = set()
                   self.forms = set()
+                  self.labels = []
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if tag == "html":
                       self.html_attrs = attrs
                   if "id" in attrs:
+                      if attrs["id"] in self.ids:
+                          self.duplicates.add(attrs["id"])
                       self.ids.add(attrs["id"])
                   if tag == "form" and "id" in attrs:
                       self.forms.add(attrs["id"])
+                  if tag == "label" and "for" in attrs:
+                      self.labels.append(attrs["for"])
 
           p = Check()
           p.feed(source)
           assert p.html_attrs and p.html_attrs.get("lang") == "fa", "html lang must be fa"
           assert p.html_attrs.get("dir") == "rtl", "html dir must be rtl"
+          assert not p.duplicates, f"Duplicate HTML ids: {sorted(p.duplicates)}"
           for required in ("loadForm", "driverForm", "reportForm"):
               assert required in p.forms, f"Missing required form: {required}"
-          assert "<script>" in source and "</script>" in source, "Inline application script missing"
           assert "سنگین‌سواران ایران‌زمین" in source, "Project title missing"
-          print("HTML structure checks passed.")
+          assert not re.search(r"eval\\s*\\(|document\\.write\\s*\\(", source), "Unsafe dynamic code primitive found"
+          print(f"HTML checks passed: {len(p.ids)} unique IDs, {len(p.forms)} forms.")
           PY
-      - name: Check inline JavaScript syntax
+      - name: Check every inline JavaScript block
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
           source = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script[^>]*>(.*?)</script>", source, re.S | re.I)
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", source, re.S | re.I)
           if not scripts:
               raise SystemExit("No inline JavaScript found")
-          Path("/tmp/site-inline.js").write_text(scripts[0], encoding="utf-8")
+          for i, script in enumerate(scripts):
+              Path(f"/tmp/site-inline-{i}.js").write_text(script, encoding="utf-8")
           print(f"Extracted {len(scripts)} inline script block(s).")
           PY
-          node --check /tmp/site-inline.js
+          for file in /tmp/site-inline-*.js; do node --check "$file"; done
+      - name: Ensure environment template contains no credentials
+        run: |
+          ! grep -Eq '=(sk-[A-Za-z0-9]+|gh[pousr]_[A-Za-z0-9]+|AKIA[A-Z0-9]+)' .env.example
