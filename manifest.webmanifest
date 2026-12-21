@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "سنگین‌سواران ایران‌زمین",
+  "short_name": "سنگین‌سواران",
+  "description": "سامانه ارتباط رانندگان و صاحبان بار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fa",
+  "theme_color": "#12263a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
