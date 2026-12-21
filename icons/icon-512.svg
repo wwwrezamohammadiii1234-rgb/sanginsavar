@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="نشان سنگین‌سواران">
+<rect width="512" height="512" rx="112" fill="#12263a"/>
+<path d="M58 310h35l35-111c8-25 28-42 55-42h121c25 0 44 14 56 35l27 48h45c27 0 48 21 48 48v66H58z" fill="#f2b544"/>
+<path d="M158 201h133l-27-43h-91c-7 0-12 5-15 12z" fill="#fff"/>
+<circle cx="168" cy="354" r="40" fill="#fff"/><circle cx="168" cy="354" r="19" fill="#12263a"/>
+<circle cx="384" cy="354" r="40" fill="#fff"/><circle cx="384" cy="354" r="19" fill="#12263a"/>
+<path d="M48 412h416" stroke="#f2b544" stroke-width="18" stroke-linecap="round"/>
+<text x="256" y="475" text-anchor="middle" font-size="42" font-family="sans-serif" font-weight="bold" fill="#fff">SS</text>
+</svg>
